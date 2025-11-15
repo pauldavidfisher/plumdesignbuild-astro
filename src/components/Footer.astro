@@ -1,0 +1,186 @@
+---
+const currentYear = new Date().getFullYear();
+
+const services = [
+  { name: 'Kitchen Remodeling', href: '/services/kitchen-remodeling' },
+  { name: 'Bathroom Renovation', href: '/services/bathroom-remodeling' },
+  { name: 'Deck Building', href: '/services/deck-building' },
+  { name: 'Basement Finishing', href: '/services/basement-finishing' },
+];
+
+const quickLinks = [
+  { name: 'About Us', href: '/about' },
+  { name: 'Portfolio', href: '/portfolio' },
+  { name: 'Testimonials', href: '/testimonials' },
+  { name: 'Contact', href: '/contact' },
+];
+
+const socialLinks = [
+  {
+    name: 'Houzz',
+    href: 'https://www.houzz.com/professionals/design-build-firms/plum-design-build-pfvwus-pf~630466773',
+    icon: 'houzz'
+  },
+  {
+    name: 'Nextdoor',
+    href: 'https://nextdoor.com/pages/plum-design-build',
+    icon: 'nextdoor'
+  },
+  {
+    name: 'Facebook',
+    href: 'https://www.facebook.com/plumdesignbuild',
+    icon: 'facebook'
+  },
+  {
+    name: 'Pinterest',
+    href: 'https://www.pinterest.com/plumdesignbuild',
+    icon: 'pinterest'
+  },
+  {
+    name: 'Email',
+    href: 'mailto:paul.david.fisher@icloud.com',
+    icon: 'email'
+  }
+];
+---
+
+<footer class="bg-secondary-900 text-white">
+  <div class="container-custom">
+    <!-- Main Footer Content -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 py-12">
+      <!-- Company Info -->
+      <div>
+        <div class="flex items-center space-x-3 mb-4">
+          <div class="w-10 h-10 bg-primary-600 rounded-lg flex items-center justify-center">
+            <span class="text-white font-bold text-xl">P</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-heading font-bold text-lg">Plum Design Build</span>
+            <span class="text-xs text-secondary-400">Since 1989</span>
+          </div>
+        </div>
+        <p class="text-secondary-300 mb-4">
+          Expert home remodeling serving the Ann Arbor and Ypsilanti area for over 35 years.
+        </p>
+        <div class="space-y-2 text-secondary-300">
+          <p>495 Berkley</p>
+          <p>Ypsilanti, MI 48197</p>
+          <p>
+            <a href="tel:7342559324" class="hover:text-primary-400 transition-colors">
+              (734) 255-9324
+            </a>
+          </p>
+          <p>
+            <a href="mailto:paul.david.fisher@icloud.com" class="hover:text-primary-400 transition-colors">
+              paul.david.fisher@icloud.com
+            </a>
+          </p>
+        </div>
+      </div>
+
+      <!-- Services -->
+      <div>
+        <h3 class="font-heading font-bold text-lg mb-4">Our Services</h3>
+        <ul class="space-y-2">
+          {services.map((service) => (
+            <li>
+              <a 
+                href={service.href}
+                class="text-secondary-300 hover:text-primary-400 transition-colors"
+              >
+                {service.name}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Quick Links -->
+      <div>
+        <h3 class="font-heading font-bold text-lg mb-4">Quick Links</h3>
+        <ul class="space-y-2">
+          {quickLinks.map((link) => (
+            <li>
+              <a 
+                href={link.href}
+                class="text-secondary-300 hover:text-primary-400 transition-colors"
+              >
+                {link.name}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Business Hours & Social -->
+      <div>
+        <h3 class="font-heading font-bold text-lg mb-4">Business Hours</h3>
+        <div class="text-secondary-300 space-y-1 mb-6">
+          <p>Monday - Friday</p>
+          <p class="font-semibold">8:00 AM - 5:00 PM</p>
+          <p class="text-sm mt-2">Weekends by appointment</p>
+        </div>
+        
+        <!-- Social Media Icons - With Official Brand Logos -->
+        <h3 class="font-heading font-bold text-lg mb-4">Connect With Us</h3>
+        <div class="flex space-x-3">
+          {socialLinks.map((social) => (
+            <a 
+              href={social.href}
+              target={social.icon === 'email' ? '_self' : '_blank'}
+              rel={social.icon === 'email' ? '' : 'noopener noreferrer'}
+              class="w-12 h-12 bg-white hover:bg-primary-400 rounded-md flex items-center justify-center transition-colors duration-300 group p-2"
+              aria-label={social.name}
+            >
+              {social.icon === 'houzz' && (
+                <!-- Official Houzz Logo -->
+                <svg class="w-full h-full" viewBox="0 0 94 100" xmlns="http://www.w3.org/2000/svg">
+                  <polygon class="fill-secondary-900 group-hover:fill-white transition-colors" points="54,80 74,80 74,45.5 34,34 34,20 20,20 20,80 40,80 40,60 54,60"/>
+                </svg>
+              )}
+              {social.icon === 'nextdoor' && (
+                <!-- Official Nextdoor Logo (house icon only) -->
+                <svg class="w-full h-full" viewBox="0 0 68 54" xmlns="http://www.w3.org/2000/svg">
+                  <path class="fill-[#1B8751] group-hover:fill-white transition-colors" d="M22.1789 8.27054V0.791992H12.2953V14.4821L0.696289 21.7701L5.95482 30.14L12.2953 26.154V53.8538H55.8828V26.154L62.2233 30.14L67.4819 21.7701L34.0863 0.791992L22.1789 8.27054Z"/>
+                </svg>
+              )}
+              {social.icon === 'facebook' && (
+                <svg class="w-7 h-7 text-secondary-900 group-hover:text-white transition-colors" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                </svg>
+              )}
+              {social.icon === 'pinterest' && (
+                <svg class="w-7 h-7 text-secondary-900 group-hover:text-white transition-colors" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.162-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.401.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.354-.629-2.758-1.379l-.749 2.848c-.269 1.045-1.004 2.352-1.498 3.146 1.123.345 2.306.535 3.55.535 6.607 0 11.985-5.365 11.985-11.987C23.97 5.39 18.592.026 11.985.026L12.017 0z"/>
+                </svg>
+              )}
+              {social.icon === 'email' && (
+                <svg class="w-7 h-7 text-secondary-900 group-hover:text-white transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                  <polyline points="22,6 12,13 2,6"></polyline>
+                </svg>
+              )}
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Footer -->
+    <div class="border-t border-secondary-800 py-6">
+      <div class="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
+        <div class="text-secondary-400 text-sm">
+          © {currentYear} Plum Design Build. All rights reserved.
+        </div>
+        <div class="flex space-x-6 text-sm">
+          <a href="/privacy-policy" class="text-secondary-400 hover:text-primary-400 transition-colors">
+            Privacy Policy
+          </a>
+          <a href="/terms-of-service" class="text-secondary-400 hover:text-primary-400 transition-colors">
+            Terms of Service
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>

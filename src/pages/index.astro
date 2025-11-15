@@ -1,0 +1,122 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Home">
+  <!-- Hero Section -->
+  <section class="relative bg-gradient-primary text-white">
+    <div class="absolute inset-0 opacity-20">
+      <div class="absolute inset-0 bg-[url('/images/hero-pattern.svg')] bg-cover bg-center"></div>
+    </div>
+    <div class="relative container-custom py-20 md:py-32">
+      <div class="max-w-3xl">
+        <h1 class="font-heading font-bold mb-6 text-balance">
+          Transform Your Home with Expert Remodeling
+        </h1>
+        <p class="text-xl md:text-2xl mb-8 text-balance leading-relaxed">
+          Serving Ann Arbor and Ypsilanti since 1989. Quality craftsmanship, personalized service, and beautiful results you'll love.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4">
+          <a href="/contact" class="btn btn-accent btn-lg">
+            Get Free Estimate
+          </a>
+          <a href="/portfolio" class="btn bg-white text-primary-600 hover:bg-secondary-50 btn-lg">
+            View Our Work
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section class="section bg-white">
+    <div class="container-custom">
+      <div class="text-center mb-12">
+        <h2 class="font-heading mb-4">Our Services</h2>
+        <p class="text-xl text-secondary-600 max-w-2xl mx-auto">
+          From concept to completion, we handle every aspect of your home remodeling project
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div class="card">
+          <div class="h-48 bg-gradient-to-br from-primary-400 to-primary-600 flex items-center justify-center">
+            <span class="text-white text-4xl">🏠</span>
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-bold mb-3">Kitchen Remodeling</h3>
+            <p class="text-secondary-600 mb-4">
+              Custom kitchen designs that blend functionality with beauty.
+            </p>
+            <a href="services/kitchen-remodeling" class="text-primary-600 font-semibold hover:text-primary-700">
+              Learn More →
+            </a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="h-48 bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center">
+            <span class="text-white text-4xl">🚿</span>
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-bold mb-3">Bathroom Renovation</h3>
+            <p class="text-secondary-600 mb-4">
+              Create your dream bathroom with modern fixtures and elegant finishes.
+            </p>
+            <a href="/services/bathroom-remodeling" class="text-primary-600 font-semibold hover:text-primary-700">
+              Learn More →
+            </a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="h-48 bg-gradient-to-br from-green-400 to-green-600 flex items-center justify-center">
+            <span class="text-white text-4xl">🏡</span>
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-bold mb-3">Deck Building</h3>
+            <p class="text-secondary-600 mb-4">
+              Expand your outdoor living space with custom decks and pergolas.
+            </p>
+            <a href="/services/deck-building" class="text-primary-600 font-semibold hover:text-primary-700">
+              Learn More →
+            </a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="h-48 bg-gradient-to-br from-orange-400 to-orange-600 flex items-center justify-center">
+            <span class="text-white text-4xl">🔨</span>
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-bold mb-3">Basement Finishing</h3>
+            <p class="text-secondary-600 mb-4">
+              Transform unused space into beautiful, functional living areas.
+            </p>
+            <a href="/services/basement-finishing" class="text-primary-600 font-semibold hover:text-primary-700">
+              Learn More →
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section bg-primary-600 text-white text-center">
+    <div class="container-custom">
+      <h2 class="font-heading mb-6">Ready to Transform Your Home?</h2>
+      <p class="text-xl mb-8 max-w-2xl mx-auto">
+        Get your free, no-obligation estimate today.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="/contact" class="btn bg-white text-primary-600 hover:bg-secondary-50 btn-lg">
+          Get Free Estimate
+        </a>
+        <a href="tel:7342559324" class="btn btn-outline border-white text-white hover:bg-white hover:text-primary-600 btn-lg">
+          Call (734) 255-9324
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,117 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  keywords?: string;
+}
+
+const { 
+  title, 
+  description = 'Expert home remodeling in Ann Arbor & Ypsilanti since 1989. Kitchen, bathroom, deck & whole-home renovations. Family-owned. Free estimates.',
+  keywords = 'home remodeling, kitchen remodeling, bathroom renovation, deck builder, Ann Arbor, Ypsilanti, Michigan'
+} = Astro.props;
+
+const fullTitle = title === 'Home' ? 'Plum Design Build | Home Remodeling Ann Arbor | Since 1989' : `${title} | Plum Design Build`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <meta name="keywords" content={keywords} />
+    <meta name="author" content="Plum Design Build" />
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={Astro.url} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content="/images/og-image.jpg" />
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content={Astro.url} />
+    <meta property="twitter:title" content={fullTitle} />
+    <meta property="twitter:description" content={description} />
+    <meta property="twitter:image" content="/images/twitter-image.jpg" />
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    
+    <!-- Canonical URL -->
+    <link rel="canonical" href={Astro.url} />
+    
+    <title>{fullTitle}</title>
+    
+    <!-- Schema.org Markup -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "GeneralContractor",
+        "name": "Plum Design Build",
+        "image": "https://plumdesignbuild.com/images/logo.jpg",
+        "@id": "https://plumdesignbuild.com",
+        "url": "https://plumdesignbuild.com",
+        "telephone": "(734) 255-9324",
+        "email": "paul.david.fisher@icloud.com",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "495 Berkley",
+          "addressLocality": "Ypsilanti",
+          "addressRegion": "MI",
+          "postalCode": "48197",
+          "addressCountry": "US"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 42.2411,
+          "longitude": -83.6130
+        },
+        "openingHoursSpecification": {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday"
+          ],
+          "opens": "08:00",
+          "closes": "17:00"
+        },
+        "priceRange": "$$",
+        "areaServed": [
+          "Ann Arbor, MI",
+          "Ypsilanti, MI",
+          "Pittsfield Township, MI"
+        ],
+        "foundingDate": "1989"
+      }
+    </script>
+    
+    <!-- Google Analytics (Add your GA4 tag) -->
+    <!-- 
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-XXXXXXXXXX');
+    </script>
+    -->
+  </head>
+  <body class="flex flex-col min-h-screen">
+    <Header />
+    <main class="flex-grow">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>
